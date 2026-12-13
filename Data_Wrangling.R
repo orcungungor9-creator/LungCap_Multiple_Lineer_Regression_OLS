@@ -124,10 +124,30 @@ names(df) <- c(
   "Sezaryen_Dogdu"
 )
 
+# Simdi son bir kategorik degiskenleri turkcelestirelim. 
+LungCap <- LungCap %>%
+  mutate(
+    Sigara_Kullanimi = case_when(
+      trimws(tolower(Sigara_Kullanimi)) == "yes" ~ "Evet",
+      trimws(tolower(Sigara_Kullanimi)) == "no"  ~ "Hay??r",
+      TRUE ~ Sigara_Kullanimi
+    ),
+    Cinsiyet = case_when(
+      trimws(tolower(Cinsiyet)) == "female" ~ "Kad??n",
+      trimws(tolower(Cinsiyet)) == "male"   ~ "Erkek",
+      TRUE ~ Cinsiyet
+    ),
+    Sezaryen_Dogdu = case_when(
+      trimws(tolower(Sezaryen_Dogdu)) == "yes" ~ "Evet",
+      trimws(tolower(Sezaryen_Dogdu)) == "no"  ~ "Hay??r",
+      TRUE ~ Sezaryen_Dogdu
+    )
+  )
+
 # Ex dosyayi siliyorum, ardindan yeniden kaydediyorum guncel halini.
 # son bir uc deger temizligi kaldi.
 file.remove("LungCap.csv")
-write.csv(df, "LungCap.csv", row.names = FALSE)
+write.csv(LungCap, "LungCap.csv", row.names = FALSE)
 
 # -----------------------------------------------------------------------------
 # Ilk olarak dosya formati ve tablo yapisini degistirip verimi guzelce temizlemeye hazirladim.
