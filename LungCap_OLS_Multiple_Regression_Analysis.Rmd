@@ -1,7 +1,0 @@
----
-title: "LungCap Multiple Regression Analysis - OLS "
-output: html_document
----
-
-
-
